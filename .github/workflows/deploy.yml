@@ -29,14 +29,14 @@ jobs:
         working-directory: js-foundations
         run: npm run build
 
-            - name: Prepare website
+      - name: Prepare website
         run: |
           mkdir -p _site
           rsync -av --exclude='.git' --exclude='.github' --exclude='js-foundations' --exclude='_site' ./ _site/
           mkdir -p _site/js-foundations
           cp -r js-foundations/dist/. _site/js-foundations/
           cp -r js-foundations/dist/. _site/
-          
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
