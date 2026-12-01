@@ -327,3 +327,38 @@ older responses from overwriting newer results.
 
 Stale-response ordering was demonstrated separately
 using controlled promises in the browser console.
+
+## Week 12 – Application Clinic: Remote Data States
+
+### Fixture Testing
+
+| Input / Action | Expected | Observed | Result |
+|---|---|---|---|
+| resources.json | Three resources | Three resources displayed | Pass |
+| empty.json | Empty state | No resources found | Pass |
+| malformed.json | Parsing failure | Error and retry displayed | Pass |
+| invalid-shape.json | Reject non-array | Error and retry displayed | Pass |
+| invalid-record.json | Reject invalid URL type | Error and retry displayed | Pass |
+| missing.json | Request failure | Error and retry displayed | Pass |
+| 3G throttling | Loading indicator | Loading message displayed | Pass |
+| Rapidly change Alaskan to Pet | Cancel obsolete requests | Earlier requests cancelled; Pet displayed | Pass |
+
+### Fixture Usage
+
+Use the fixture query parameter on care.html to select
+a controlled response without editing the original data.
+
+The malformed JSON fixture is intentionally invalid.
+
+### Reflection
+
+Fixtures make it possible to reproduce different outcomes
+without relying on random network failures.
+
+An AbortController cancels obsolete requests, while
+request ownership checks prevent stale responses from
+overwriting the current display.
+
+Cancellation was verified in the application.
+Out-of-order response handling was demonstrated separately
+using controlled promises in Lesson 2.

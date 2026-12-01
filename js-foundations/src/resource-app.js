@@ -72,8 +72,12 @@ async function loadResources() {
     renderState('loading');
 
     try {
-        const data = await getResources(current.signal);
+        const fixture = new URLSearchParams(window.location.search).get('fixture');
 
+const data = await getResources(
+    current.signal,
+    fixture || 'resources.json'
+);
         if (current !== activeController) return;
 
         resources = data;

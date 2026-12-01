@@ -1,8 +1,5 @@
-export async function getResources(signal) {
-    const response = await fetch(
-        `${import.meta.env.BASE_URL}resources.json`,
-        { signal }
-    );
+export async function getResources(signal, fixture = 'resources.json') {
+    const response = await fetch(`${import.meta.env.BASE_URL}${fixture}`, { signal });
 
     if (!response.ok) {
         throw new Error(`Request failed: ${response.status}`);
