@@ -149,3 +149,38 @@ Moving the event listener outside the render function fixed the issue.
 I also ran into an issue where the filter wasn't working. Saving the file and forcing a browser refresh resolved it.
 
 The scratch file was deleted and the working application was restored.
+
+## Week 11 – Lesson 2: Safe Rendering and Local Persistence
+
+I added localStorage to Elsa's task manager so tasks aren't lost when the page is refreshed.
+
+### What I Added
+
+- Save and restore tasks.
+- Validate stored data before loading it.
+- Handle corrupted or missing storage.
+- Display warnings when data can't be saved or loaded.
+
+### Testing
+
+| Action | Expected | Observed | Result |
+|---|---|---|---|
+| HTML in task title | Plain text | Plain text displayed | PASS |
+| Refresh page | Tasks remain | Tasks restored | PASS |
+| Refresh completed task | Remains completed | Status preserved | PASS |
+| Remove and refresh | Task stays removed | Task removed | PASS |
+| Malformed JSON | Recovery warning | Warning displayed | PASS |
+| Incorrect data structure | Rejected | Warning displayed | PASS |
+| Invalid task record | Rejected | Warning displayed | PASS |
+| Missing storage | Empty list | Empty list displayed | PASS |
+| Restore normal storage | Tasks save again | Saving restored | PASS |
+
+### Debugging
+
+I intentionally used innerHTML to demonstrate unsafe rendering. The HTML tags were interpreted instead of displayed as text.
+
+Switching to textContent fixed the issue.
+
+I also learned that localStorage is specific to the browser and origin. It doesn't share data between computers.
+
+The scratch file was deleted and the working application was restored.

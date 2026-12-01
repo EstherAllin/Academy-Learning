@@ -6,6 +6,8 @@ import {
   summarizeTasks
 } from './tasks.js';
 
+import { loadTasks, saveTasks } from './storage.js';
+
 const form = document.querySelector('#task-form');
 const taskList = document.querySelector('#task-list');
 const message = document.querySelector('#task-message');
@@ -17,7 +19,27 @@ if (!form || !taskList || !message || !filter || !summary || !input) {
   throw new Error('Task interface is missing a required element.');
 }
 
-let tasks = [];
+const saved = loadTasks();
+let tasks = saved.tasks;
+
+const storageBlocked =
+  saved.status === 'invalid' || saved.status === 'error';
+
+// Save changes and report the result
+function persistTasks(successMessage) {
+  if (storageBlocked) {
+    message.textContent =
+      `${successMessage} Changes are temporary because saved data could not be read.`;
+    return;
+  }
+
+  if (saveTasks(tasks)) {
+    message.textContent = successMessage;
+  } else {
+    message.textContent =
+      `${successMessage} Changes could not be saved.`;
+  }
+}
 
 // Render the task list
 function renderTasks() {
@@ -93,28 +115,28 @@ form.addEventListener('submit', event => {
     complete: false
   });
 
+  persistTasks('Task added successfully.');
   renderTasks();
   form.reset();
-  message.textContent = 'Task added successfully.';
   input.focus();
 });
 
 // Complete or remove a task
 taskList.addEventListener('click', event => {
-  const button = event.target.closest('button');
+  const button = event.target.closest('button[data-action]');
 
-  if (!button) return;
+  if (!button || !taskList.contains(button)) return;
 
   const id = button.dataset.id;
 
   if (button.dataset.action === 'complete') {
     tasks = completeTask(tasks, id);
-    message.textContent = 'Task completed.';
+    persistTasks('Task completed.');
   }
 
   if (button.dataset.action === 'remove') {
     tasks = removeTask(tasks, id);
-    message.textContent = 'Task removed.';
+    persistTasks('Task removed.');
   }
 
   renderTasks();
@@ -128,3 +150,12 @@ filter.addEventListener('change', renderTasks);
 
 // Initial display
 renderTasks();
+
+if (saved.status === 'loaded') {
+  message.textContent = 'Saved tasks loaded.';
+} else if (saved.status === 'missing') {
+  message.textContent = 'No saved tasks yet.';
+} else {
+  message.textContent =
+    'Saved tasks could not be read. Original storage has been preserved. Changes are temporary.';
+}
