@@ -35,11 +35,39 @@
 
             <p>Your clothes will have fur. Your furniture will have fur. Food you haven't even purchased yet somehow already has fur.</p>
 
-            <p>In exchange, you get a loyal, ridiculous, dramatic best friend who is absolutely certain this is their house and you're just lucky enough to live in it.</p>
+            <p>In exchange, you get a loyal, ridiculous, dramatic best friend who is absolutely certain this is their house and you're just
+            lucky enough to live in it.</p>
+
+        <section aria-labelledby="resources-heading">
+            <h2 id="resources-heading">Malamute Resource Library</h2>
+
+             <p>Because surviving life with a Malamute sometimes requires professional advice.</p>
+
+             <label for="resource-filter">Filter resources</label>
+             <input
+                type="search"
+                id="resource-filter"
+                placeholder="Search resources"
+    >
+
+             <p id="resource-status" role="status">
+                Loading resources...
+            </p>
+
+            <ul id="resource-list"></ul>
+
+            <button type="button" id="resource-retry" hidden>
+             Retry
+            </button>
+            <button type="button" id="resource-fallback" hidden>
+                Use backup resources
+            </button>
+        </section>          
         </main>
 
         <footer>
             <p>Built by Esther, supervised by Elsa.</p>
         </footer>
+        <script type="module" src="./src/resource-app.js"></script>
     </body>
 </html>

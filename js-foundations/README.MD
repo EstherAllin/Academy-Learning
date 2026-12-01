@@ -232,3 +232,68 @@ updated, and the interface is rendered again.
 Tasks are stored locally in the current browser and origin,
 not in a shared account database. Changes cannot be saved
 when browser storage is unavailable.
+
+## Week 12 – Lesson 1: Waiting Without Freezing the Page
+
+### Implementation
+
+Added a Malamute Resource Library to the Care page using
+fetch, promises, async/await, and try/catch.
+
+### Data Contract
+
+The resource data must be an array of objects containing:
+
+- `title`: A non-empty string.
+- `url`: A valid HTTP or HTTPS URL.
+
+Invalid HTTP responses, malformed JSON, and invalid resource
+records are rejected before rendering.
+
+### Features
+
+- Loading, success, empty, and error messages.
+- Resource filtering.
+- Retry after a failed request.
+- Clearly labeled local backup resources.
+- Safe DOM rendering.
+- Accessible status announcements.
+- Vite base-aware resource paths.
+
+### Verification
+
+| Action | Expected | Observed | Result |
+|---|---|---|---|
+| Load valid JSON | 3 resources | 3 resources | Pass |
+| Filter Alaskan | 2 matches | 2 matches | Pass |
+| Filter Pet | 1 match | 1 match | Pass |
+| Filter banana | No matches | No matches | Pass |
+| Clear filter | 3 resources | 3 resources | Pass |
+| Rename JSON file | Error message | Error message | Pass |
+| Restore JSON and retry | Resources return | Resources returned | Pass |
+| Empty array | No resources found | No resources found | Pass |
+| Malformed JSON | Error message | Error message | Pass |
+| Invalid URL type | Error message | Error message | Pass |
+| Unsafe URL protocol | Error message | Error message | Pass |
+| Select backup resources | 2 labeled backup resources | 2 backup resources | Pass |
+| Retry after fallback | Original resources return | Original resources returned | Pass |
+
+### Additional Checks
+
+- Debugging challenge: Passed.
+- Week 10 regression checks: 9/9 passed.
+- Production build: Passed.
+
+### Commands
+
+- Development: `npm.cmd run dev`
+- Regression checks: `node tests/task-checks.js`
+- Production build: `npm.cmd run build`
+
+### Reflection
+
+A completed fetch request does not necessarily mean it was
+successful. Checking the HTTP status and validating the data
+before rendering prevents invalid responses from being treated
+as successful results. An empty response is different from
+a failed request.
