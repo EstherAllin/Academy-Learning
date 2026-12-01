@@ -1,73 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Malamute Care | Life With a Malamute</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <a href="#main">Skip to content</a>
-
-        <header>
-            <nav aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="care.html" aria-current="page">Care</a>
-            </nav>
-        </header>
-
-        <main id="main">
-            <h1>So You Want a Malamute</h1>
-
-            <p>Congratulations. You have chosen a 90-pound opinion with fur.</p>
-
-            <h2>Basic Malamute Survival</h2>
-
-            <ul>
-                <li>Exercise them regularly unless you'd like them to renovate your house themselves.</li>
-                <li>Brush them often. It won't help, but at least you'll feel like you're doing something.</li>
-                <li>Keep food out of reach. Then move it farther. No, farther than that.</li>
-                <li>Train them consistently. They understand you. Whether they care is a separate issue.</li>
-            </ul>
-
-            <h2>Accept Your New Reality</h2>
-
-            <p>Your clothes will have fur. Your furniture will have fur. Food you haven't even purchased yet somehow already has fur.</p>
-
-            <p>In exchange, you get a loyal, ridiculous, dramatic best friend who is absolutely certain this is their house and you're just
-            lucky enough to live in it.</p>
-
-        <section aria-labelledby="resources-heading">
-            <h2 id="resources-heading">Malamute Resource Library</h2>
-
-             <p>Because surviving life with a Malamute sometimes requires professional advice.</p>
-
-             <label for="resource-filter">Filter resources</label>
-             <input
-                type="search"
-                id="resource-filter"
-                placeholder="Search resources"
-    >
-
-             <p id="resource-status" role="status">
-                Loading resources...
-            </p>
-
-            <ul id="resource-list"></ul>
-
-            <button type="button" id="resource-retry" hidden>
-             Retry
-            </button>
-            <button type="button" id="resource-fallback" hidden>
-                Use backup resources
-            </button>
-        </section>          
-        </main>
-
-        <footer>
-            <p>Built by Esther, supervised by Elsa.</p>
-        </footer>
-        <script type="module" src="./src/resource-app.js"></script>
-    </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malamute Care | Life With a Malamute</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header toolbar">
+        <div class="container header-inner">
+            <a class="brand toolbar__title" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>Life With a Malamute<small>THE ELSA EDITION</small></span></a>
+            <nav class="actions" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="care.html" aria-current="page">Care</a></nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="care-hero">
+            <div class="container">
+                <p class="eyebrow">THE PRACTICAL(ISH) GUIDE</p>
+                <h1>So You Want <br><em>a Malamute.</em></h1>
+                <p class="hero-subtitle">Congratulations. You have chosen a 90-pound opinion with fur.</p>
+            </div>
+        </section>
+        <div class="container care-content">
+            <section class="care-basics" aria-labelledby="basics-heading">
+                <div><p class="eyebrow">START HERE / 01</p><h2 id="basics-heading">Basic Malamute Survival</h2><p>The essentials for a happy dog and a slightly less furry home.</p></div>
+                <ul class="care-list">
+                    <li>Exercise them regularly unless you'd like them to renovate your house themselves.</li>
+                    <li>Brush them often. It won't help, but at least you'll feel like you're doing something.</li>
+                    <li>Keep food out of reach. Then move it farther. No, farther than that.</li>
+                    <li>Train them consistently. They understand you. Whether they care is a separate issue.</li>
+                </ul>
+            </section>
+            <section class="reality-section" aria-labelledby="reality-heading">
+                <p class="eyebrow">THE FINE PRINT / 02</p>
+                <h2 id="reality-heading">Accept Your New Reality</h2>
+                <div><p>Your clothes will have fur. Your furniture will have fur. Food you haven't even purchased yet somehow already has fur.</p><p>In exchange, you get a loyal, ridiculous, dramatic best friend who is absolutely certain this is their house and you're just lucky enough to live in it.</p></div>
+            </section>
+            <section class="library-section" aria-labelledby="resources-heading">
+                <div class="section-topline"><p class="eyebrow">A LITTLE HELP / 03</p><span>THE RESOURCE LIBRARY</span></div>
+                <div class="library-intro"><h2 id="resources-heading">Malamute Resource Library</h2><p>Because surviving life with a Malamute sometimes requires professional advice.</p></div>
+                <div class="library-panel">
+                    <label for="resource-filter">Filter resources</label>
+                    <input type="search" id="resource-filter" placeholder="Search resources">
+                    <p id="resource-status" role="status">Loading resources...</p>
+                    <ul id="resource-list"></ul>
+                    <div class="resource-actions"><button type="button" id="resource-retry" hidden>Retry</button><button type="button" id="resource-fallback" hidden>Use backup resources</button></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><div><span class="footer-brand">Life With a Malamute</span><p>Big love. A little more fur.</p></div><p>Built by Esther, supervised by Elsa.</p></div></footer>
+    <script type="module" src="./src/resource-app.js"></script>
+</body>
 </html>

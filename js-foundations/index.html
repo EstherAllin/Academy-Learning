@@ -1,113 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Life With a Malamute</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <a href="#main">Skip to content</a>
-        <header class="toolbar">
-    <h1 class="toolbar__title">Life With a Malamute</h1>
-    <nav class="actions" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="care.html">Care</a>
-    </nav>
-</header>
-        <main id="main">
-            <p class="notice is-urgent">Warning: Malamutes are professional escape artists and part-time drama queens.</p>
-            <section class="notice-section">
-            <p class="notice is-info">Info: Malamutes require plenty of exercise.</p>
-            </section>
-            <div class="notice-container">
-            <p class="notice is-success">Success: Elsa actually listened to a command!</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A survival guide to life with Elsa, an Alaskan Malamute with a personality as big as her paws.">
+    <title>Life With a Malamute</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header toolbar">
+        <div class="container header-inner">
+            <a class="brand toolbar__title" href="index.html"><span class="brand-mark" aria-hidden="true">✳</span><span>Life With a Malamute<small>THE ELSA EDITION</small></span></a>
+            <nav class="actions" aria-label="Main">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="care.html">Care</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero container" aria-labelledby="hero-heading">
+            <div class="hero-copy">
+                <p class="eyebrow"><span aria-hidden="true">✳</span> THE GOOD, THE FURRY &amp; THE DRAMATIC</p>
+                <h1 id="hero-heading">Big paws.<br><em>Bigger attitude.</em></h1>
+                <p class="hero-subtitle">A survival guide to life with Elsa.</p>
+                <p>Living with an Alaskan Malamute is equal parts fur, attitude and wondering why you thought you were in charge.</p>
+                <p>This site is for people who love Malamutes, live with Malamutes, or are currently being judged by one from across the room.</p>
+                <div class="hero-actions">
+                    <a class="button button--primary" href="about.html">Meet Elsa <span aria-hidden="true">↗</span></a>
+                    <a class="button button--outline" href="care.html">The care guide <span aria-hidden="true">→</span></a>
+                </div>
             </div>
-            <p class="notice is-error">Error: You left cheese unattended.</p>
-            <p>Living with an Alaskan Malamute is equal parts fur, attitude and wondering why you thought you were in charge.</p>
-            <p>This site is for people who love Malamutes, live with Malamutes, or are currently being judged by one from across the room.</p>
-            <a href="https://www.alaskanmalamute.ca/">Alaskan Malamute Club of Canada</a>
-            <h2>Things Nobody Warns You About Malamutes</h2>
-            <ol>
-                <li>The shedding is not seasonal. The shedding is a lifestyle.</li>
-                <li>Personal space is apparently a suggestion.</li>
-                <li>They will hear a cheese wrapper open from three rooms away while somehow not hearing you call their name.</li>
-            </ol>
-            <section aria-labelledby="resources-heading">
-             <h2 id="resources-heading">Malamute Resource Directory</h2>
+            <figure class="hero-figure">
+                <img src="images/Elsa-640.jpg" alt="Elsa, sleeping on her bed in front of the fireplace" width="640" height="605">
+                <figcaption><span>THE ONE &amp; ONLY</span><strong>Elsa, off duty.</strong></figcaption>
+            </figure>
+        </section>
 
-            <div class="layout">
-            <aside>
-            <h3>Resource Categories</h3>
-            <p>Everything you need to survive life with a Malamute.</p>
-            </aside>
-
-        <section aria-label="Malamute resources">
-            <div class="gallery">
-                <article class="card">
-                    <h3>Exercise</h3>
-                    <p>A tired Malamute is a happy Malamute. Allegedly.</p>
-                </article>
-
-                <article class="card">
-                    <h3>Grooming</h3>
-                    <p>Congratulations! Everything you own is now covered in fur.</p>
-                </article>
-
-                <article class="card">
-                    <h3>Training</h3>
-                    <p>Your Malamute heard you. Your Malamute simply disagrees.</p>
-                </article>
+        <section class="field-notes">
+            <div class="container">
+                <div class="section-topline"><p class="eyebrow">A LITTLE HEADS-UP</p><span>FIELD NOTES / 01</span></div>
+                <div class="notice-grid">
+                    <p class="notice is-urgent">Warning: Malamutes are professional escape artists and part-time drama queens.</p>
+                    <section class="notice-section" aria-label="Information"><p class="notice is-info">Info: Malamutes require plenty of exercise.</p></section>
+                    <div class="notice-container"><p class="notice is-success">Success: Elsa actually listened to a command!</p></div>
+                    <p class="notice is-error">Error: You left cheese unattended.</p>
+                </div>
             </div>
         </section>
-    </div>
-</section>
-        <section aria-labelledby="tasks-heading">
-            <h2 id="tasks-heading">Elsa's Daily Tasks</h2>
 
-            <form id="task-form" novalidate>
-            <label for="task-title">Task name</label>
-            <input
-                type="text"
-                 id="task-title"
-                name="title"
-                 aria-describedby="task-message"
-                 required
-        >
-            <button type="submit">Add Task</button>
-             </form>
+        <section class="truth-section container" aria-labelledby="truth-heading">
+            <div class="truth-intro">
+                <p class="eyebrow">A FEW HOME TRUTHS</p>
+                <h2 id="truth-heading">Things Nobody Warns You About <em>Malamutes</em></h2>
+                <p>Consider this your unofficial orientation to life with a very large personality.</p>
+                <a class="text-link" href="https://www.alaskanmalamute.ca/">Alaskan Malamute Club of Canada <span aria-hidden="true">↗</span></a>
+            </div>
+            <ol class="truth-list">
+                <li><span>The shedding is not seasonal. The shedding is a lifestyle.</span></li>
+                <li><span>Personal space is apparently a suggestion.</span></li>
+                <li><span>They will hear a cheese wrapper open from three rooms away while somehow not hearing you call their name.</span></li>
+            </ol>
+        </section>
 
-             <p id="task-message" role="status"></p>
+        <section class="resource-section" aria-labelledby="resources-heading">
+            <div class="container">
+                <div class="section-topline"><p class="eyebrow">THE MALAMUTE TOOLKIT</p><span>THE ESSENTIALS / 02</span></div>
+                <div class="section-heading">
+                    <div><h2 id="resources-heading">Malamute Resource Directory</h2><p>Everything you need to survive life with a Malamute.</p></div>
+                    <a class="text-link" href="care.html#resources-heading">Explore the library <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="layout">
+                    <aside class="resource-aside"><h3>Resource Categories</h3><p>A little preparation goes a long way. A lint roller goes even further.</p></aside>
+                    <section aria-label="Malamute resources">
+                        <div class="gallery">
+                            <article class="card"><span class="card-number">01 / MOVE</span><h3>Exercise</h3><p>A tired Malamute is a happy Malamute. Allegedly.</p></article>
+                            <article class="card"><span class="card-number">02 / BRUSH</span><h3>Grooming</h3><p>Congratulations! Everything you own is now covered in fur.</p></article>
+                            <article class="card"><span class="card-number">03 / LEARN</span><h3>Training</h3><p>Your Malamute heard you. Your Malamute simply disagrees.</p></article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
 
-             <label for="task-filter">Show tasks:</label>
-        <select id="task-filter">
-            <option value="all">All tasks</option>
-            <option value="incomplete">Incomplete tasks</option>
-        </select>
-
-<p id="task-summary"></p>
-<button type="button" id="clear-completed">
-    Clear completed
-</button>
-
-<ul id="task-list"></ul>
-</section>
-<section aria-labelledby="counter-heading">
-    <h2 id="counter-heading">Elsa's Treat Counter</h2>
-
-    <button type="button" id="increment" style="padding: 12px 24px;">
-        <span>Give Elsa a Treat</span>
-    </button>
-
-    <p>Treats given: <output id="count" aria-live="polite">0</output></p>
-</section>
-        </main>
-        <footer>
-            <p>Built by Esther, supervised by Elsa.</p>
-        </footer>
-        <script type="module" src="/src/main.js"></script>
-        <script type="module" src="/src/task-app.js"></script>
-        <script type="module" src="/src/counter.js"></script>
-    </body>
+        <section class="daily-section container" aria-label="Elsa's daily care">
+            <div class="section-topline"><p class="eyebrow">THE DAY-TO-DAY</p><span>CARE ROUTINE / 03</span></div>
+            <div class="daily-layout">
+                <section class="task-panel" aria-labelledby="tasks-heading">
+                    <div class="panel-heading"><div><p class="eyebrow">A LITTLE LESS CHAOS</p><h2 id="tasks-heading">Elsa's Daily Tasks</h2></div><span class="panel-symbol" aria-hidden="true">✳</span></div>
+                    <p>Keep track of the important things, from walks to brushing.</p>
+                    <form id="task-form" novalidate>
+                        <label for="task-title">Task name</label>
+                        <div class="task-entry">
+                            <input type="text" id="task-title" name="title" placeholder="e.g. Take Elsa for a walk" aria-describedby="task-message" required>
+                            <button type="submit">Add Task <span aria-hidden="true">+</span></button>
+                        </div>
+                    </form>
+                    <p id="task-message" role="status"></p>
+                    <div class="task-toolbar">
+                        <div><label for="task-filter">Show tasks:</label> <select id="task-filter"><option value="all">All tasks</option><option value="incomplete">Incomplete tasks</option></select></div>
+                        <p id="task-summary"></p>
+                    </div>
+                    <ul id="task-list"></ul>
+                    <button type="button" id="clear-completed">Clear completed</button>
+                </section>
+                <section class="treat-panel" aria-labelledby="counter-heading">
+                    <p class="eyebrow">THE IMPORTANT STUFF</p>
+                    <div class="treat-icon" aria-hidden="true">✳</div>
+                    <h2 id="counter-heading">Elsa's Treat Counter</h2>
+                    <p>For being a very good dog. Or just for being Elsa.</p>
+                    <p class="treat-count"><output id="count" aria-live="polite">0</output><span>TREATS GIVEN</span></p>
+                    <button type="button" id="increment"><span>Give Elsa a Treat</span> <span aria-hidden="true">+</span></button>
+                </section>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><div><span class="footer-brand">Life With a Malamute</span><p>Big love. A little more fur.</p></div><p>Built by Esther, supervised by Elsa.</p></div></footer>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/task-app.js"></script>
+    <script type="module" src="/src/counter.js"></script>
+</body>
 </html>
