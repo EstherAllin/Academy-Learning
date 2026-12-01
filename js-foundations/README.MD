@@ -184,3 +184,23 @@ Switching to textContent fixed the issue.
 I also learned that localStorage is specific to the browser and origin. It doesn't share data between computers.
 
 The scratch file was deleted and the working application was restored.
+
+## Week 11 – Application Clinic
+
+I built a treat counter for Elsa to test how JavaScript handles mouse and keyboard interactions.
+
+### Testing
+
+| Action | Expected | Observed | Result |
+|---|---|---|---|
+| Click nested span | Increase by 1 | Increased by 1 | PASS |
+| Click button padding | Increase by 1 | Increased by 1 | PASS |
+| Press Enter | Increase by 1 | Increased by 1 | PASS |
+| Press Space | Increase by 1 | Increased by 1 | PASS |
+| Repeat interactions | No duplicate increments | One increment per action | PASS |
+
+### What I Learned
+
+The target is where the click happens, while currentTarget is the element that has the event listener. Clicking the text inside the button still triggers the same listener.
+
+Using a native button also means I don't need separate keyboard event handlers.

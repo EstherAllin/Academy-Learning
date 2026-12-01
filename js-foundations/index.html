@@ -90,11 +90,21 @@
 
 <ul id="task-list"></ul>
 </section>
+<section aria-labelledby="counter-heading">
+    <h2 id="counter-heading">Elsa's Treat Counter</h2>
+
+    <button type="button" id="increment" style="padding: 12px 24px;">
+        <span>Give Elsa a Treat</span>
+    </button>
+
+    <p>Treats given: <output id="count" aria-live="polite">0</output></p>
+</section>
         </main>
         <footer>
             <p>Built by Esther, supervised by Elsa.</p>
         </footer>
         <script type="module" src="/src/main.js"></script>
         <script type="module" src="/src/task-app.js"></script>
+        <script type="module" src="/src/counter.js"></script>
     </body>
 </html>
