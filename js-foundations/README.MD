@@ -362,3 +362,23 @@ overwriting the current display.
 Cancellation was verified in the application.
 Out-of-order response handling was demonstrated separately
 using controlled promises in Lesson 2.
+
+## Week 12 – Final Assignment Verification
+
+### Controlled Out-of-Order Request Test
+
+- Action: Started an Alaskan request followed by a Pet
+  request using controlled fetch responses.
+- Expected: The Pet result remains visible even when
+  the older Alaskan request finishes afterward.
+- Observed: Pet Health and Care remained displayed
+  after both requests completed.
+- Result: Pass.
+
+This test deliberately bypassed normal request
+cancellation to independently verify request ownership
+protection in the actual application.
+
+The original fetch function was restored afterward.
+No permanent test code was added to the application.
+No repair was required.
