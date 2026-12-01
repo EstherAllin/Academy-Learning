@@ -67,7 +67,7 @@ Run:
 
 node tests/task-checks.js
 
-The script runs eight checks and displays the results in the terminal.
+The script runs nine checks and displays the results in the terminal.
 
 ## Testing Results
 
@@ -81,7 +81,7 @@ All nine checks passed:
 6. Verify the original data remains unchanged
 7. Handle an empty collection
 8. Summarize completed and incomplete tasks
-9. Filter incomplete tasks to your testing list.
+9. Filter incomplete tasks.
 
 Final result: 9/9 passed.
 
@@ -204,3 +204,31 @@ I built a treat counter for Elsa to test how JavaScript handles mouse and keyboa
 The target is where the click happens, while currentTarget is the element that has the event listener. Clicking the text inside the button still triggers the same listener.
 
 Using a native button also means I don't need separate keyboard event handlers.
+
+## Week 11 - Studio and Assignment
+
+I extended Elsa's task planner with a Clear completed action
+that removes completed tasks without removing incomplete ones.
+
+### Final Testing
+
+| Action | Expected | Observed | Result |
+|---|---|---|---|
+| Clear completed | Incomplete tasks remain | Only incomplete tasks remained | PASS |
+| Refresh after clearing | Removed tasks stay removed | Tasks did not return | PASS |
+| Simulated storage write failure | Warning displayed | Warning displayed and planner remained usable | PASS |
+| Refresh after failed save | Unsaved task disappears | Unsaved task disappeared | PASS |
+| Week 10 regression checks | All nine pass | 9/9 passed | PASS |
+| Vite production build | Successful build | No build errors | PASS |
+
+### Data Flow
+
+User interaction triggers an event listener. The input is
+validated, the task functions update the state, storage is
+updated, and the interface is rendered again.
+
+### Known Limitations
+
+Tasks are stored locally in the current browser and origin,
+not in a shared account database. Changes cannot be saved
+when browser storage is unavailable.

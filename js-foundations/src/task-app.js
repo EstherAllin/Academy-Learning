@@ -14,6 +14,7 @@ const message = document.querySelector('#task-message');
 const filter = document.querySelector('#task-filter');
 const summary = document.querySelector('#task-summary');
 const input = document.querySelector('#task-title');
+const clearCompleted = document.querySelector('#clear-completed');
 
 if (!form || !taskList || !message || !filter || !summary || !input) {
   throw new Error('Task interface is missing a required element.');
@@ -147,6 +148,11 @@ taskList.addEventListener('click', event => {
 
 // Filter tasks
 filter.addEventListener('change', renderTasks);
+clearCompleted.addEventListener('click', () => {
+  tasks = filterTasks(tasks);
+  persistTasks('Completed tasks cleared.');
+  renderTasks();
+});
 
 // Initial display
 renderTasks();

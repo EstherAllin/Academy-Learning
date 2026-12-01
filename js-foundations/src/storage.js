@@ -27,11 +27,10 @@ export function loadTasks() {
     }
 
     return { tasks: parsed, status: 'loaded' };
-  } catch {
+    } catch {
     return { tasks: [], status: 'error' };
   }
 }
-
 // Save tasks
 export function saveTasks(tasks) {
   try {
