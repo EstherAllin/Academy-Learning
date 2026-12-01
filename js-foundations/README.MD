@@ -112,3 +112,40 @@ The debugging exercise helped because I could actually see how one mistake affec
 This project is still a learning exercise, but the task functions now work independently of the website.
 
 **Week 10 commit:** `6dee254`
+
+## Week 11 – Lesson 1: Events and DOM Interaction
+
+This week I added an interactive task manager to my existing Malamute website using the functions from Week 10.
+
+### What I Added
+
+- Add, complete, remove and filter tasks.
+- Validation for empty inputs.
+- Error and success messages.
+- Completed and incomplete task counts.
+- Keyboard navigation.
+- Empty-state messages.
+
+### Testing
+
+| Action | Expected | Observed | Result |
+|---|---|---|---|
+| Add task | Task appears | Task displayed | PASS |
+| Empty input | Validation message | Message displayed | PASS |
+| Whitespace input | Rejected | Message displayed | PASS |
+| Complete task | Title crossed out | Title crossed out | PASS |
+| Remove task | Task disappears | Task removed | PASS |
+| Filter incomplete | Completed tasks hidden | Hidden | PASS |
+| Filter all | All tasks displayed | Displayed | PASS |
+| Empty list | Empty-state message | Message displayed | PASS |
+| Keyboard navigation | Visible focus | Focus maintained | PASS |
+
+### Debugging
+
+I intentionally created a duplicate event listener bug. Clicking Add Task once triggered three callbacks.
+
+Moving the event listener outside the render function fixed the issue.
+
+I also ran into an issue where the filter wasn't working. Saving the file and forcing a browser refresh resolved it.
+
+The scratch file was deleted and the working application was restored.
