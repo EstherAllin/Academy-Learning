@@ -9,6 +9,7 @@ const fallback = document.querySelector('#resource-fallback');
 
 let resources = [];
 let state = 'loading';
+let activeController;
 
 function renderResources() {
     list.replaceChildren();
@@ -39,34 +40,68 @@ function renderResources() {
         list.appendChild(item);
     }
 
-    status.textContent = prefix + `${matches.length} resources found.`;
+    status.textContent = prefix +
+    `${matches.length} ${matches.length === 1 ? 'resource' : 'resources'} found.`;
+}
+
+function renderState(nextState) {
+    state = nextState;
+
+    retry.hidden = state !== 'error' && state !== 'fallback';
+    fallback.hidden = state !== 'error';
+
+    if (state === 'loading') {
+        list.replaceChildren();
+        status.textContent = 'Loading resources...';
+    } else if (state === 'error') {
+        list.replaceChildren();
+        status.textContent =
+            'Unable to load resources. Please try again.';
+    } else {
+        renderResources();
+    }
 }
 
 async function loadResources() {
-    state = 'loading';
-    status.textContent = 'Loading resources...';
-    list.replaceChildren();
-    retry.hidden = true;
-    fallback.hidden = true;
+    activeController?.abort();
+
+    const current = new AbortController();
+    activeController = current;
+
+    retry.disabled = true;
+    renderState('loading');
 
     try {
-        resources = await getResources();
-        state = 'success';
-        renderResources();
-    } catch (error) {
-        state = 'error';
-        resources = [];
-        status.textContent = 'Unable to load resources. Please try again.';
-        retry.hidden = false;
-        fallback.hidden = false;
+        const data = await getResources(current.signal);
 
+        if (current !== activeController) return;
+
+        resources = data;
+        renderState('success');
+    } catch (error) {
+        if (
+            error.name === 'AbortError' ||
+            current !== activeController
+        ) {
+            return;
+        }
+
+        resources = [];
+        renderState('error');
         console.error(error);
+    } finally {
+        if (current === activeController) {
+            retry.disabled = false;
+            activeController = undefined;
+        }
     }
 }
 
 filter.addEventListener('input', () => {
-    if (state === 'success' || state === 'fallback') {
+    if (state === 'fallback') {
         renderResources();
+    } else {
+        loadResources();
     }
 });
 
@@ -74,9 +109,18 @@ retry.addEventListener('click', loadResources);
 
 fallback.addEventListener('click', () => {
     resources = fallbackResources;
-    state = 'fallback';
-    fallback.hidden = true;
-    renderResources();
+    renderState('fallback');
+});
+
+window.addEventListener('pagehide', () => {
+    activeController?.abort();
+    activeController = undefined;
+});
+
+window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+        loadResources();
+    }
 });
 
 loadResources();

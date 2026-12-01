@@ -297,3 +297,33 @@ successful. Checking the HTTP status and validating the data
 before rendering prevents invalid responses from being treated
 as successful results. An empty response is different from
 a failed request.
+
+## Week 12 – Lesson 2: Design All Four States
+
+### Implementation
+- Added AbortController to cancel previous requests.
+- Added request ownership checks to prevent stale updates.
+- Implemented loading, success, empty and error displays.
+- Preserved search input when retrying.
+- Restored retry controls after request completion.
+- Added request cancellation when navigating away.
+
+### Testing
+- [x] Multiple requests
+- [x] Rapid input and request cancellation
+- [x] Offline error handling
+- [x] Retry after reconnecting
+- [x] Search input preserved
+- [x] Navigation away and back
+- [x] Empty search results
+- [x] Singular and plural resource messages
+- [x] Stale-response protection demonstration
+- [x] Finally block debugging exercise
+
+### Reflection
+Cancelling a request is only part of the solution.
+Checking which request owns the current state prevents
+older responses from overwriting newer results.
+
+Stale-response ordering was demonstrated separately
+using controlled promises in the browser console.

@@ -1,6 +1,7 @@
-export async function getResources() {
+export async function getResources(signal) {
     const response = await fetch(
-        `${import.meta.env.BASE_URL}resources.json`
+        `${import.meta.env.BASE_URL}resources.json`,
+        { signal }
     );
 
     if (!response.ok) {
